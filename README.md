@@ -1,5 +1,7 @@
 # 箱根駅伝2027 優勝確率
 
+**[見やすいページで開く](https://noaholland.github.io/hakone-2027/)** / [English](https://noaholland.github.io/hakone-2027/#en)
+
 <!-- odds -->
 ## いまの本命は早稲田（56%）
 
