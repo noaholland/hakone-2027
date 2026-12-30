@@ -1,8 +1,6 @@
 name: pages
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+  workflow_dispatch:          # only the page itself needs this; the odds are read straight from the repository
 permissions:
   contents: read
   pages: write
@@ -12,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    runs-on: ubuntu-24.04-arm
+    runs-on: [self-hosted, page-once]
     timeout-minutes: 10
     environment:
       name: github-pages
