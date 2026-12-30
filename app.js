@@ -1,5 +1,6 @@
 'use strict'
 const $ = id => document.getElementById(id)
+const SOURCES = ['odds.json', 'https://raw.githubusercontent.com/noaholland/hakone-2027/main/odds.json']
 const TABS = ['win', 'day1', 'day2', 'top10']
 const JA = {
   race: '第103回箱根駅伝', lang: 'English', kinds: { win: '総合優勝', day1: '往路優勝', day2: '復路優勝', top10: '10位以内' },
@@ -102,14 +103,18 @@ function draw() {
 }
 
 async function load() {
-  try {
-    const r = await fetch(`odds.json?t=${Math.floor(Date.now() / 6e4)}`, { cache: 'no-store' })
-    if (!r.ok) throw new Error(r.status)
-    const d = await r.json()
-    if (d.teams.length !== 20) throw new Error('teams')
-    if (!data || d.updated >= data.updated) data = d                  // an older cached copy never replaces a newer one
-    failed = false
-  } catch (e) { failed = true }
+  let ok = 0
+  await Promise.all(SOURCES.map(async u => {                          // the page's own copy waits for a rebuild, the repository's copy doesn't
+    try {
+      const r = await fetch(`${u}?t=${Math.floor(Date.now() / 6e4)}`, { cache: 'no-store', signal: AbortSignal.timeout(15000) })
+      if (!r.ok) return
+      const d = await r.json()
+      if (d.teams.length !== 20) return
+      ok++; failed = false
+      if (!data || d.updated > data.updated) { data = d; draw() }     // an older copy never replaces a newer one
+    } catch (e) {}
+  }))
+  failed = !ok
   draw()
 }
 
