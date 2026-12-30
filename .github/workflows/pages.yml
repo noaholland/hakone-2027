@@ -1,16 +1,20 @@
 name: pages
 on:
   workflow_dispatch:          # only the page itself needs this; the odds are read straight from the repository
+    inputs:
+      runner:
+        description: which machine publishes
+        default: ubuntu-latest
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ inputs.runner }}
   cancel-in-progress: false
 jobs:
   deploy:
-    runs-on: [self-hosted, page-once]
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 10
     environment:
       name: github-pages
