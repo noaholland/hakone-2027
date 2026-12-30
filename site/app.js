@@ -1,6 +1,6 @@
 'use strict'
 const $ = id => document.getElementById(id)
-const SOURCES = ['odds.json', 'https://raw.githubusercontent.com/noaholland/hakone-2027/main/odds.json']
+const SOURCES = ['odds.json', 'https://raw.githubusercontent.com/noaholland/hakone-2027/main/data/odds.json']
 const TABS = ['win', 'day1', 'day2', 'top10']
 const JA = {
   race: '第103回箱根駅伝', lang: 'English', kinds: { win: '総合優勝', day1: '往路優勝', day2: '復路優勝', top10: '10位以内' },
